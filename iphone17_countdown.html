@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>iPhone 17 Countdown</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #000; color: #fff; }
+    h1 { font-size: 2em; margin-top: 20%; }
+    #countdown { font-size: 3em; margin-top: 20px; color: #0f0; }
+  </style>
+</head>
+<body>
+  <h1>⏳ iPhone 17 Release Countdown</h1>
+  <div id="countdown"></div>
+  <script>
+    var countDownDate = new Date("2025-09-19T08:01:00").getTime();
+    var x = setInterval(function() {
+      var now = new Date().getTime();
+      var distance = countDownDate - now;
+
+      var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("countdown").innerHTML =
+        (days > 0 ? days + "d " : "") + hours + "h " + minutes + "m " + seconds + "s ";
+
+      if (distance < 0) {
+        clearInterval(x);
+        document.getElementById("countdown").innerHTML = "🚀 Released!";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
